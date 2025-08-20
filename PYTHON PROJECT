@@ -1,0 +1,79 @@
+# Dictionary of Indian States and Capitals
+states_and_capitals = {
+    "Andhra Pradesh": "Amaravati",
+    "Arunachal Pradesh": "Itanagar",
+    "Assam": "Dispur",
+    "Bihar": "Patna",
+    "Chhattisgarh": "Raipur",
+    "Goa": "Panaji",
+    "Gujarat": "Gandhinagar",
+    "Haryana": "Chandigarh",
+    "Himachal Pradesh": "Shimla",
+    "Jharkhand": "Ranchi",
+    "Karnataka": "Bengaluru",
+    "Kerala": "Thiruvananthapuram",
+    "Madhya Pradesh": "Bhopal",
+    "Maharashtra": "Mumbai",
+    "Manipur": "Imphal",
+    "Meghalaya": "Shillong",
+    "Mizoram": "Aizawl",
+    "Nagaland": "Kohima",
+    "Odisha": "Bhubaneswar",
+    "Punjab": "Chandigarh",
+    "Rajasthan": "Jaipur",
+    "Sikkim": "Gangtok",
+    "Tamil Nadu": "Chennai",
+    "Telangana": "Hyderabad",
+    "Tripura": "Agartala",
+    "Uttar Pradesh": "Lucknow",
+    "Uttarakhand": "Dehradun",
+    "West Bengal": "Kolkata",
+    "Andaman and Nicobar Islands": "Port Blair",
+    "Chandigarh (UT)": "Chandigarh",
+    "Dadra and Nagar Haveli and Daman and Diu": "Daman",
+    "Delhi (NCT)": "New Delhi",
+    "Jammu and Kashmir": "Srinagar (Summer), Jammu (Winter)",
+    "Ladakh": "Leh",
+    "Lakshadweep": "Kavaratti",
+    "Puducherry": "Puducherry"
+}
+
+# Menu-driven program
+while True:
+    print("\n===== States and Capitals of India =====")
+    print("1. Show all states and capitals")
+    print("2. Search capital by state")
+    print("3. Search state by capital")
+    print("4. Exit")
+    
+    choice = input("Enter your choice (1-4): ")
+    
+    if choice == "1":
+        print("\nList of States and Capitals:\n")
+        for state, capital in states_and_capitals.items():
+            print(f"{state} → {capital}")
+    
+    elif choice == "2":
+        state = input("Enter the state name: ").strip()
+        capital = states_and_capitals.get(state)
+        if capital:
+            print(f"The capital of {state} is {capital}.")
+        else:
+            print("❌ State not found. Please check spelling.")
+    
+    elif choice == "3":
+        capital = input("Enter the capital name: ").strip()
+        found = False
+        for state, cap in states_and_capitals.items():
+            if capital.lower() in cap.lower():
+                print(f"The capital {cap} belongs to {state}.")
+                found = True
+        if not found:
+            print("❌ Capital not found. Please check spelling.")
+    
+    elif choice == "4":
+        print("✅ Exiting... Thank you!")
+        break
+    
+    else:
+        print("⚠ Invalid choice! Please enter 1-4.")
